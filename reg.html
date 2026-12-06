@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eef2ff);
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #102344, #2563eb);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .header h2 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+        }
+
+        .form-box {
+            padding: 30px;
+        }
+
+        .form-box h2 {
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        form > label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]),
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px #bfdbfe;
+        }
+
+        .gender {
+            display: flex;
+            gap: 18px;
+            margin: 10px 0;
+        }
+
+        .gender label {
+            color: #475569;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 22px 0;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 480px) {
+            .form-box {
+                padding: 20px;
+            }
+
+            .gender {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>EduRegister.</h1>
+            <h2>Start Your Journey!</h2>
+            <p>Create your student account today</p>
+        </div>
+
+        <div class="form-box">
+
+            <h2>Registration Form</h2>
+            <p class="subtitle">Fill in your details below</p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" placeholder="Enter mobile number">
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Create password">
+
+                <label>Select Course</label>
+                <select id="course">
+                    <option value="">Choose your course</option>
+                    <option>Web Development</option>
+                    <option>Full Stack Development</option>
+                    <option>Python</option>
+                    <option>Java</option>
+                </select>
+
+                <label>Gender</label>
+
+                <div class="gender">
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">I agree to the terms and conditions</label>
+                </div>
+
+                <button type="submit" id="submitBtn">Create Account</button>
+
+                <p id="message"></p>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Element Selector
+            $("h1").css("color", "white");
+
+            // ID Selector
+            $("#name").focus(function() {
+                $(this).css("background-color", "#eff6ff");
+            });
+
+            // Class Selector
+            $(".subtitle").css("color", "gray");
+
+            // Click Event
+            $("#submitBtn").click(function() {
+                console.log("Button Clicked");
+            });
+
+            // Submit Event
+            $("#registerForm").submit(function(event) {
+
+                event.preventDefault();
+
+                // Get Values
+                let name = $("#name").val();
+                let email = $("#email").val();
+                let mobile = $("#mobile").val();
+                let password = $("#password").val();
+                let course = $("#course").val();
+
+                // If Else Condition
+                if (name == "" || email == "" || mobile == "" || password == "" || course == "") {
+
+                    $("#message").text("Please fill all fields").css("color", "red");
+
+                }
+
+                else if (!$("input[name='gender']:checked").val()) {
+
+                    $("#message").text("Please select gender").css("color", "red");
+
+                }
+
+                else if (!$("#terms").is(":checked")) {
+
+                    $("#message").text("Please accept terms and conditions").css("color", "red");
+
+                }
+
+                else {
+
+                    $("#message").text("Registration Successful!").css("color", "green");
+
+                    // Fade Effect
+                    $(".form-box").fadeOut(500).fadeIn(500);
+
+                    // Console Output
+                    console.log("Name:", name);
+                    console.log("Email:", email);
+                    console.log("Mobile:", mobile);
+                    console.log("Course:", course);
+
+                }
+
+            });
+
+            // Double Click Event
+            $("#submitBtn").dblclick(function() {
+                alert("You clicked twice!");
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
